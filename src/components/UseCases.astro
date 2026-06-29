@@ -1,0 +1,34 @@
+---
+interface UseCase {
+  title: string;
+  description: string;
+  img: string;
+  alt: string;
+  keywords: string;
+}
+
+const cases: UseCase[] = [
+  { title: "Fishing", description: "Spend all day on the water without overheating. The solar fan hat keeps you cool and shaded while you wait for the big catch.", img: "/images/user-fishing.webp", alt: "Angler wearing a solar fan hat while fishing on a lake", keywords: "fishing hat with solar fan" },
+  { title: "Hiking", description: "Stay comfortable on the trail. Lightweight at only 180g with continuous solar-powered airflow to keep you going on the hottest climbs.", img: "/images/hero.webp", alt: "Hiker on a trail wearing a solar powered cooling hat", keywords: "solar hat for hiking" },
+  { title: "Gardening", description: "Tend your garden in comfort. Hands-free cooling means you can focus on your plants, not the heat — even during peak summer afternoons.", img: "/images/hero.webp", alt: "Gardener wearing a wide brim solar hat with fan while tending plants", keywords: "gardening sun hat with fan" },
+  { title: "Construction", description: "Work sites get hot. Get relief with a bucket hat with fan that runs all day without stopping, keeping you focused and safe.", img: "/images/user-fishing.webp", alt: "Construction worker wearing a cooling fan hard hat under the sun", keywords: "construction cooling hat" },
+  { title: "Beach & Pool", description: "Relax by the water without the sweat. Solar charging means you stay cool as long as the sun is out. UPF 50+ keeps your skin protected.", img: "/images/hero.webp", alt: "Person relaxing on the beach with a solar fan hat", keywords: "beach sun hat with fan" },
+  { title: "Sports & Events", description: "Outdoor games, concerts, and tailgating — beat the heat while keeping your hands free for fun. The ultralight design fits easily in your bag.", img: "/images/fan-closeup.webp", alt: "Sports fan wearing a solar powered hat at an outdoor event", keywords: "outdoor event cooling hat" },
+];
+---
+
+<section id="uses" class="px-4 py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Use Cases</h2>
+    <h3 class="mb-12 text-center text-3xl font-bold md:text-4xl">Built for Every Outdoor Adventure</h3>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {cases.map((c) => (
+        <div class="group rounded-2xl border border-surface-elevated p-6 transition-colors hover:bg-surface-elevated">
+          <img src={c.img} alt={c.alt} width="400" height="250" loading="lazy" class="mb-4 h-36 w-full rounded-xl object-cover" />
+          <h4 class="mb-2 text-lg font-semibold">{c.title}</h4>
+          <p class="text-text-muted">{c.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

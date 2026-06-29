@@ -1,0 +1,41 @@
+---
+const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/";
+---
+
+<section class="relative flex min-h-[90dvh] items-center justify-center bg-gradient-to-b from-surface-elevated to-surface px-4 py-20 md:py-0">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+    <div class="text-center md:text-left">
+      <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand">Stay Cool Outdoors</p>
+      <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
+        Solar Fan Hat —<br />
+        <span class="text-brand">Hands-Free Cooling</span> Anywhere
+      </h1>
+      <p class="mx-auto mb-8 max-w-2xl text-lg text-text-muted md:text-xl md:mx-0">
+        Beat the heat with a solar-powered fan hat. Perfect for fishing, hiking, gardening, and outdoor work. No batteries needed — just sunshine.
+      </p>
+      <div class="flex flex-col items-center gap-4 sm:flex-row md:justify-start">
+        <a
+          href={buyUrl}
+          target="_blank"
+          rel="noopener sponsored"
+          class="inline-flex min-h-12 min-w-12 items-center gap-2 rounded-full bg-brand px-8 py-3 text-base font-semibold text-white shadow-lg transition-transform hover:scale-105"
+        >
+          Buy on Amazon &rarr;
+        </a>
+        <a href="#features" class="inline-flex min-h-12 min-w-12 items-center gap-2 rounded-full border border-text-muted px-8 py-3 text-base font-semibold transition-colors hover:bg-surface-elevated">
+          Learn More
+        </a>
+      </div>
+    </div>
+    <div class="flex justify-center md:justify-end">
+      <img
+        src="/images/hero.webp"
+        alt="Solar fan hat worn by outdoorsman with wide brim and solar panel on top"
+        width="600"
+        height="400"
+        class="rounded-2xl shadow-lg"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>

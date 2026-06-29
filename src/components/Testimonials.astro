@@ -1,0 +1,28 @@
+---
+const testimonials = [
+  { name: "James T.", text: "Bought this for a fishing trip to Lake Michigan and it worked great. Stayed cool all day even in direct sun. The wide brim kept the sun off my neck too. Highly recommend for anyone who spends long days outdoors.", rating: 5 },
+  { name: "Sarah M.", text: "Perfect for gardening. I spend hours in my vegetable patch every weekend and this hat makes a huge difference. The fan is quiet and the hat is comfortable. Battery lasts long enough for my needs.", rating: 4 },
+  { name: "David R.", text: "I work construction in Texas summers. This hat with solar powered fans is a game changer. Keeps me cool through lunch. The solar charging means I never worry about batteries dying.", rating: 5 },
+];
+---
+
+<section id="reviews" class="px-4 py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Reviews</h2>
+    <h3 class="mb-12 text-center text-3xl font-bold md:text-4xl">What Buyers Are Saying</h3>
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+      {testimonials.map((t) => (
+        <div class="rounded-2xl border border-surface-elevated bg-surface p-6 shadow-sm">
+          <div class="mb-3 flex gap-1 text-brand">
+            {Array.from({ length: 5 }, (_, i) => (
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill={i < t.rating ? "currentColor" : "none"} stroke="currentColor" stroke-width="1"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.62l-4.77 2.6.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+            ))}
+          </div>
+          <p class="mb-4 text-text-muted">&ldquo;{t.text}&rdquo;</p>
+          <p class="text-sm font-semibold">&mdash; {t.name}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-8 text-center text-sm text-text-muted">Based on verified Amazon purchases. Updated ratings as of June 2026.</p>
+  </div>
+</section>

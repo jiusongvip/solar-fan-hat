@@ -1,0 +1,48 @@
+---
+import "../styles/global.css";
+import SEO from "../components/SEO.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+export interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEO title={title} description={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <Nav />
+    <slot />
+    <Footer />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Solar Fan Hat Guide",
+      "url": "https://solarfanhat.com",
+      "description": "Your guide to the best solar-powered fan hats for outdoor cooling.",
+      "logo": "https://solarfanhat.com/favicon.svg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@solarfanhat.com",
+        "url": "https://solarfanhat.com"
+      }
+    })} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://solarfanhat.com/" }
+      ]
+    })} />
+  </body>
+</html>

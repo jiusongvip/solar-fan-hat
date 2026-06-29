@@ -1,0 +1,33 @@
+---
+export interface Feature {
+  img: string;
+  alt: string;
+  title: string;
+  description: string;
+}
+
+const features: Feature[] = [
+  { img: "/images/solar-panel.webp", alt: "Solar panel on top of fan hat charging in sunlight", title: "Solar Powered", description: "Built-in solar panel charges the fan continuously while you're outdoors. No batteries, no cords, no hassle." },
+  { img: "/images/fan-closeup.webp", alt: "Close-up of the adjustable fan mechanism on solar hat", title: "Powerful Cooling Fan", description: "High-efficiency fan delivers a steady breeze directly to your face and neck. Adjustable angles for personalized comfort." },
+  { alt: "Wide brim of solar hat providing sun protection", img: "/images/hero.webp", title: "Wide Brim Design", description: "Extra-wide brim provides UPF 50+ sun protection for your face, ears, and neck while keeping you cool." },
+  { alt: "Moisture-wicking sweatband inside the solar fan hat", img: "/images/hero.webp", title: "Sweat-Wicking Material", description: "Lightweight, breathable fabric with moisture-wicking technology keeps you dry even on the hottest days." },
+  { alt: "USB charging port on solar fan hat battery pack", img: "/images/solar-panel.webp", title: "USB Rechargeable Backup", description: "Built-in rechargeable battery stores solar energy for use after sunset. USB charging port included." },
+  { alt: "Person wearing solar fan hat while fishing outdoors", img: "/images/user-fishing.webp", title: "Perfect for Outdoors", description: "Designed for fishing, hiking, camping, gardening, construction, and any outdoor activity under the sun." },
+];
+---
+
+<section id="features" class="bg-surface-elevated px-4 py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Features</h2>
+    <h3 class="mb-12 text-center text-3xl font-bold md:text-4xl">Why You'll Love This Solar Fan Hat</h3>
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {features.map((f) => (
+        <div class="rounded-2xl bg-surface p-6 shadow-sm transition-shadow hover:shadow-md">
+          <img src={f.img} alt={f.alt} width="400" height="300" loading="lazy" class="mb-4 h-40 w-full rounded-xl object-cover" />
+          <h4 class="mb-2 text-lg font-semibold">{f.title}</h4>
+          <p class="text-text-muted">{f.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

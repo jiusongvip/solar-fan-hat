@@ -1,0 +1,21 @@
+---
+const benefits = [
+  { stat: "UPF 50+", label: "Sun Protection" },
+  { stat: "8 Hours", label: "Battery Life" },
+  { stat: "3 Speeds", label: "Adjustable Fan" },
+  { stat: "Solar + USB", label: "Dual Charging" },
+];
+---
+
+<section class="px-4 py-12">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+      {benefits.map((b) => (
+        <div class="rounded-2xl bg-surface-elevated p-6 text-center">
+          <p class="text-2xl font-bold text-brand md:text-3xl">{b.stat}</p>
+          <p class="mt-1 text-sm text-text-muted">{b.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

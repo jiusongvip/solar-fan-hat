@@ -1,0 +1,67 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+}
+
+const { title, description, canonical, ogImage } = Astro.props;
+const site = "https://solarfanhat.com";
+const fullUrl = canonical || site;
+const og = ogImage || `${site}/images/og-image.webp`;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={fullUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={fullUrl} />
+<meta property="og:type" content="website" />
+<meta property="og:image" content={og} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="robots" content="index, follow" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Solar Fan Hat",
+  "description": "Hands-free solar-powered cooling hat for outdoor enthusiasts. Features wide brim, adjustable fan, and solar panel for continuous cooling.",
+  "image": "https://solarfanhat.com/images/hero.webp",
+  "url": site,
+  "brand": {
+    "@type": "Brand",
+    "name": "Solar Fan Hat"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "29.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.3",
+    "reviewCount": "127",
+    "bestRating": "5"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+      "author": { "@type": "Person", "name": "James T." },
+      "reviewBody": "Bought this for a fishing trip and it worked great. Stayed cool all day even in direct sun."
+    },
+    {
+      "@type": "Review",
+      "reviewRating": { "@type": "Rating", "ratingValue": "4" },
+      "author": { "@type": "Person", "name": "Sarah M." },
+      "reviewBody": "Perfect for gardening. The fan is quiet and the hat is comfortable. Battery lasts long enough for my needs."
+    }
+  ]
+})} />

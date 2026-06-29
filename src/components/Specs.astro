@@ -1,0 +1,29 @@
+---
+const specs = [
+  { label: "Power Source", value: "Solar panel + USB rechargeable battery" },
+  { label: "Fan Speed", value: "3 adjustable speed settings" },
+  { label: "Battery Life", value: "4-8 hours (depending on speed)" },
+  { label: "Solar Charging", value: "Continuous while in sunlight" },
+  { label: "Material", value: "Lightweight polyester with moisture-wicking sweatband" },
+  { label: "Brim Width", value: "Extra-wide (approx. 4-5 inches)" },
+  { label: "UPF Rating", value: "50+ sun protection" },
+  { label: "Weight", value: "Ultra-lightweight design" },
+  { label: "Sizes", value: "Adjustable fit — one size fits most" },
+  { label: "Colors", value: "Multiple color options available" },
+];
+---
+
+<section id="specs" class="bg-surface-elevated px-4 py-20">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Specifications</h2>
+    <h3 class="mb-12 text-center text-3xl font-bold md:text-4xl">Technical Details</h3>
+    <div class="overflow-hidden rounded-2xl border border-surface-elevated bg-surface">
+      {specs.map((s) => (
+        <div class="flex border-b border-surface-elevated px-6 py-4 last:border-0">
+          <dt class="w-1/3 font-semibold text-text-muted">{s.label}</dt>
+          <dd class="w-2/3">{s.value}</dd>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

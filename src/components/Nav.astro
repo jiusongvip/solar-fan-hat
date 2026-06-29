@@ -1,0 +1,47 @@
+---
+import MobileMenu from "./MobileMenu.tsx";
+
+const links = [
+  { label: "Features", href: "#features" },
+  { label: "Uses", href: "#uses" },
+  { label: "Specs", href: "#specs" },
+  { label: "FAQ", href: "#faq" },
+];
+const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/";
+---
+
+<nav class="sticky top-0 z-50 border-b border-surface-elevated/50 bg-surface/80 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a href="/" class="text-lg font-bold tracking-tight text-brand">
+      Solar Fan Hat
+    </a>
+    <div class="hidden items-center gap-6 sm:flex">
+      {links.map((l) => (
+        <a href={l.href} class="text-sm font-medium text-text-muted transition-colors hover:text-text">{l.label}</a>
+      ))}
+      <a
+        href={buyUrl}
+        target="_blank"
+        rel="noopener sponsored"
+        class="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white transition-transform hover:scale-105"
+      >
+        Buy on Amazon
+      </a>
+    </div>
+    <MobileMenu client:load />
+  </div>
+</nav>
+
+<script>
+  // Close mobile menu on anchor click
+  document.querySelectorAll('nav a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", () => {
+      const btn = document.querySelector("[data-mobile-menu-btn]");
+      const menu = document.querySelector("[data-mobile-menu]");
+      if (btn && menu) {
+        btn.setAttribute("aria-expanded", "false");
+        menu.classList.add("hidden");
+      }
+    });
+  });
+</script>

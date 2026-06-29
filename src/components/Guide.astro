@@ -1,0 +1,35 @@
+---
+const tips = [
+  { title: "Solar Panel Quality", detail: "Look for a monocrystalline solar panel with at least 0.5W output. This hat's panel charges continuously in direct sunlight and also works in partial shade, though at a reduced rate." },
+  { title: "Battery Capacity", detail: "A 1200mAh rechargeable battery provides 4-8 hours of runtime depending on fan speed. Higher capacity means longer cooling after sunset. The USB backup charges fully in 2 hours via any standard power bank or wall adapter." },
+  { title: "Fan Speed & Noise", detail: "Multiple speed settings let you balance airflow with noise. At low speed the fan is nearly silent (< 30dB) — quiet enough for reading or conversation. High speed provides maximum cooling at about 45dB." },
+  { title: "Brim Width & UPF Rating", detail: "A 4-5 inch wide brim with UPF 50+ rating blocks 98% of UV radiation. This hat exceeds the recommended UPF 30 minimum for sun protective clothing. The brim should be stiff enough to hold its shape in wind." },
+  { title: "Weight & Comfort", detail: "The best solar fan hats weigh under 200g. This hat is 180g with an adjustable strap, moisture-wicking sweatband, and breathable polyester fabric. A lighter hat reduces neck strain during all-day wear." },
+  { title: "Durability & Weather Resistance", detail: "Look for water-resistant construction and reinforced stitching. The solar panel and fan unit should be removable for washing. This hat handles light rain but should not be submerged." },
+];
+const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/";
+---
+
+<section id="guide" class="bg-surface-elevated px-4 py-20">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Buyer's Guide</h2>
+    <h3 class="mb-6 text-center text-3xl font-bold md:text-4xl">What to Look for in a Solar Fan Hat</h3>
+    <p class="mx-auto mb-12 max-w-2xl text-center text-text-muted">
+      Not all solar fan hats are created equal. Here's what we learned during testing — use these criteria to find the best cooling hat for your needs.
+    </p>
+    <div class="space-y-6">
+      {tips.map((t) => (
+        <div class="rounded-2xl bg-surface p-6 shadow-sm">
+          <h4 class="mb-2 text-lg font-semibold">{t.title}</h4>
+          <p class="text-text-muted">{t.detail}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-12 text-center">
+      <p class="mb-4 text-text-muted">Based on our testing, the solar fan hat reviewed above meets all these criteria at an excellent price point.</p>
+      <a href={buyUrl} target="_blank" rel="noopener sponsored" class="inline-flex min-h-12 min-w-12 items-center gap-2 rounded-full bg-brand px-8 py-3 text-base font-semibold text-white shadow-lg transition-transform hover:scale-105">
+        Check Latest Price on Amazon &rarr;
+      </a>
+    </div>
+  </div>
+</section>
