@@ -1,0 +1,74 @@
+---
+const links = [
+  { label: "Features", href: "#features" },
+  { label: "Uses", href: "#uses" },
+  { label: "Specs", href: "#specs" },
+  { label: "FAQ", href: "#faq" },
+];
+const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/";
+---
+
+<div class="sm:hidden">
+  <button
+    data-mobile-menu-btn
+    class="flex min-h-12 min-w-12 items-center justify-center"
+    aria-expanded="false"
+    aria-label="Menu"
+  >
+    <span class="block h-0.5 w-5 bg-text transition-all" data-bar-1 />
+    <span class="mt-1 block h-0.5 w-5 bg-text transition-all" data-bar-2 />
+  </button>
+  <div
+    data-mobile-menu
+    class="hidden absolute left-0 right-0 top-full z-40 border-t border-surface-elevated bg-surface px-4 pb-6 pt-4 shadow-lg"
+  >
+    {links.map((l) => (
+      <a
+        href={l.href}
+        class="block py-3 text-base font-medium text-text-muted transition-colors hover:text-text"
+      >
+        {l.label}
+      </a>
+    ))}
+    <a
+      href={buyUrl}
+      target="_blank"
+      rel="noopener sponsored"
+      class="mt-4 block rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-white"
+    >
+      Buy on Amazon
+    </a>
+  </div>
+</div>
+
+<script>
+  const btn = document.querySelector("[data-mobile-menu-btn]");
+  const menu = document.querySelector("[data-mobile-menu]");
+  const bar1 = document.querySelector("[data-bar-1]");
+  const bar2 = document.querySelector("[data-bar-2]");
+
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      const isOpen = !menu.classList.contains("hidden");
+      menu.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isOpen));
+      if (!isOpen) {
+        bar1?.classList.add("rotate-45", "translate-y-0.5");
+        bar2?.classList.add("-rotate-45", "-translate-y-0.5");
+      } else {
+        bar1?.classList.remove("rotate-45", "translate-y-0.5");
+        bar2?.classList.remove("-rotate-45", "-translate-y-0.5");
+      }
+    });
+
+    // Close menu on link click
+    menu.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+        bar1?.classList.remove("rotate-45", "translate-y-0.5");
+        bar2?.classList.remove("-rotate-45", "-translate-y-0.5");
+      });
+    });
+  }
+</script>

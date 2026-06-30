@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+---
 const faqs = [
   { q: "How does the solar fan hat work?", a: "The hat has a built-in solar panel on top that absorbs sunlight and powers a small fan. The fan pulls in air and directs it downward across your face and neck, providing continuous cooling as long as the sun is shining." },
   { q: "Does it work on cloudy days?", a: "Yes! The hat also has a rechargeable battery that stores solar energy. On cloudy days or after sunset, the battery powers the fan for 4-8 hours depending on the speed setting." },
@@ -10,27 +9,16 @@ const faqs = [
   { q: "Can I wear it for fishing?", a: "Absolutely! It is especially popular among fishermen because the wide brim provides sun protection while the solar fan keeps you cool during long days on the water." },
   { q: "Is it a good gift?", a: "Yes! It makes an excellent gift for outdoor enthusiasts, gardeners, construction workers, hikers, and anyone who spends time in hot weather." },
 ];
+---
 
-export default function FAQAccordion() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  return (
-    <div className="mx-auto max-w-3xl">
-      {faqs.map((faq, i) => (
-        <div key={i} className="border-b border-surface-elevated">
-          <button
-            onClick={() => setOpenIndex(openIndex === i ? null : i)}
-            className="flex w-full items-center justify-between px-4 py-5 text-left text-base font-semibold transition-colors hover:bg-surface-elevated/50"
-            aria-expanded={openIndex === i}
-          >
-            <span>{faq.q}</span>
-            <span className={`ml-4 text-lg transition-transform ${openIndex === i ? "rotate-180" : ""}`}>{openIndex === i ? "\u2212" : "+"}</span>
-          </button>
-          {openIndex === i && (
-            <div className="px-4 pb-5 text-text-muted">{faq.a}</div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
+<div class="mx-auto max-w-3xl">
+  {faqs.map((faq) => (
+    <details class="group border-b border-surface-elevated">
+      <summary class="flex cursor-pointer items-center justify-between px-4 py-5 text-base font-semibold transition-colors hover:bg-surface-elevated/50 [&::-webkit-details-marker]:hidden list-none">
+        <span>{faq.q}</span>
+        <span class="ml-4 text-lg transition-transform group-open:rotate-180">+</span>
+      </summary>
+      <div class="px-4 pb-5 text-text-muted">{faq.a}</div>
+    </details>
+  ))}
+</div>

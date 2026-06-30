@@ -1,5 +1,5 @@
 # Solar Fan Hat Guide
-https://solarfanhat.com/ - Comprehensive solar-powered fan hat product page with hands-on testing results, feature breakdown, specifications, use cases, buyer's guide, and FAQ. Covers solar charging, battery life, UPF 50+ sun protection, fan speeds, and outdoor applications (fishing, hiking, gardening, construction).
+https://www.solar-fan-hat.com/ - Comprehensive solar-powered fan hat product page with hands-on testing results, feature breakdown, specifications, use cases, buyer's guide, and FAQ. Covers solar charging, battery life, UPF 50+ sun protection, fan speeds, and outdoor applications (fishing, hiking, gardening, construction).
 
 ## Key Topics
 - Solar fan hat overview and how it works

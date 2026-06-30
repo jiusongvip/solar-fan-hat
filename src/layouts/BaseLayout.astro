@@ -18,8 +18,9 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href="/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-RG7Z428SHJ"></script>
+    <script is:inline async defer src="https://www.googletagmanager.com/gtag/js?id=G-RG7Z428SHJ"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -35,21 +36,21 @@ const { title, description } = Astro.props;
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Solar Fan Hat Guide",
-      "url": "https://solarfanhat.com",
+      "url": "https://www.solar-fan-hat.com",
       "description": "Your guide to the best solar-powered fan hats for outdoor cooling.",
-      "logo": "https://solarfanhat.com/favicon.svg",
+      "logo": "https://www.solar-fan-hat.com/favicon.svg",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
-        "email": "support@solarfanhat.com",
-        "url": "https://solarfanhat.com"
+        "email": "support@solar-fan-hat.com",
+        "url": "https://www.solar-fan-hat.com"
       }
     })} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://solarfanhat.com/" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.solar-fan-hat.com/" }
       ]
     })} />
   </body>

@@ -8,7 +8,7 @@ import Specs from "../components/Specs.astro";
 import Testimonials from "../components/Testimonials.astro";
 import Guide from "../components/Guide.astro";
 import CTA from "../components/CTA.astro";
-import FAQAccordion from "../components/FAQAccordion.tsx";
+import FAQAccordion from "../components/FAQAccordion.astro";
 
 const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/";
 ---
@@ -75,7 +75,7 @@ const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D
     <div class="mx-auto max-w-4xl">
       <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">FAQ</h2>
       <h3 class="mb-12 text-center text-3xl font-bold md:text-4xl">Frequently Asked Questions</h3>
-      <FAQAccordion client:load />
+      <FAQAccordion />
     </div>
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",

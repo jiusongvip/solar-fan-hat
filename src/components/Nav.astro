@@ -1,5 +1,5 @@
 ---
-import MobileMenu from "./MobileMenu.tsx";
+import MobileMenu from "./MobileMenu.astro";
 
 const links = [
   { label: "Features", href: "#features" },
@@ -28,20 +28,6 @@ const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D
         Buy on Amazon
       </a>
     </div>
-    <MobileMenu client:load />
+    <MobileMenu />
   </div>
 </nav>
-
-<script>
-  // Close mobile menu on anchor click
-  document.querySelectorAll('nav a[href^="#"]').forEach((a) => {
-    a.addEventListener("click", () => {
-      const btn = document.querySelector("[data-mobile-menu-btn]");
-      const menu = document.querySelector("[data-mobile-menu]");
-      if (btn && menu) {
-        btn.setAttribute("aria-expanded", "false");
-        menu.classList.add("hidden");
-      }
-    });
-  });
-</script>
