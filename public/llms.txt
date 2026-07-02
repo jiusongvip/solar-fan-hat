@@ -1,14 +1,17 @@
 # Solar Fan Hat Guide
-https://solarfanhat.com/ - Comprehensive solar-powered fan hat product page with hands-on testing results, feature breakdown, specifications, use cases, buyer's guide, and FAQ. Covers solar charging, battery life, UPF 50+ sun protection, fan speeds, and outdoor applications (fishing, hiking, gardening, construction).
+> Comprehensive solar-powered fan hat product page with hands-on testing results, feature breakdown, specifications, use cases, buyer's guide, and FAQ. Covers solar charging, battery life, UPF 50+ sun protection, fan speeds, and outdoor applications.
+
+- [Solar Fan Hat Guide — Full Product Review](https://www.solar-fan-hat.com/) — Hands-on testing results, feature breakdown, specifications, use cases, buyer's guide, and FAQ
 
 ## Key Topics
-- Solar fan hat overview and how it works
-- Solar-powered cooling vs battery-only alternatives
-- UPF 50+ sun protection for outdoor activities
-- Hands-free cooling for fishing, hiking, gardening, construction
-- Buyer's guide: solar panel quality, battery capacity, fan speed, brim width
-- Product specifications: weight (180g), battery (1200mAh), fan speeds (3), charging (solar + USB)
-- Frequently asked questions about water resistance, cleaning, sizing, and gifting
+- [Solar Fan Hat Overview & How It Works](https://www.solar-fan-hat.com/#what-is) — Explanation of solar-powered fan hat technology, UPF 50+ protection, and hands-free cooling
+- [Features Breakdown](https://www.solar-fan-hat.com/#features) — Solar panel, cooling fan, wide brim design, sweat-wicking material, USB rechargeable
+- [How We Tested](https://www.solar-fan-hat.com/#how-we-tested) — 8-hour outdoor testing methodology, cloudy day performance, comfort assessment, cooling effectiveness measurement
+- [Use Cases](https://www.solar-fan-hat.com/#uses) — Fishing, hiking, gardening, construction, beach, sports
+- [Specifications](https://www.solar-fan-hat.com/#specs) — Weight (180g), battery (1200mAh), fan speeds (3), solar + USB charging, UPF 50+
+- [Best Solar Fan Hats Comparison](https://www.solar-fan-hat.com/#comparison) — Side-by-side comparison of top solar-powered cooling hats with prices, ratings, and features
+- [Buyer's Guide](https://www.solar-fan-hat.com/#guide) — Solar panel quality, battery capacity, fan speed & noise, brim width, weight, durability
+- [FAQ](https://www.solar-fan-hat.com/#faq) — Frequently asked questions about water resistance, cleaning, sizing, battery life, and gifting
 
 ## Testing Methodology
-Tested by Mark Reynolds (6 years outdoor gear review experience). Testing included 8-hour outdoor wear, cloudy day performance assessment, comfort and fit evaluation, and cooling effectiveness measurement.
+Tested by [Mark Reynolds](https://www.solar-fan-hat.com/) (6 years outdoor gear review experience). Testing included 8-hour outdoor wear, cloudy day performance assessment, comfort and fit evaluation, and cooling effectiveness measurement.

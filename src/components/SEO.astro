@@ -4,10 +4,11 @@ export interface Props {
   description: string;
   canonical?: string;
   ogImage?: string;
+  productSchema?: boolean;
 }
 
-const { title, description, canonical, ogImage } = Astro.props;
-const site = "https://solarfanhat.com";
+const { title, description, canonical, ogImage, productSchema = true } = Astro.props;
+const site = "https://www.solar-fan-hat.com";
 const fullUrl = canonical || site;
 const og = ogImage || `${site}/images/og-image.webp`;
 ---
@@ -26,16 +27,16 @@ const og = ogImage || `${site}/images/og-image.webp`;
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="robots" content="index, follow" />
-<script is:inline type="application/ld+json" set:html={JSON.stringify({
+{productSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "Solar Fan Hat",
+  "name": "Outdoor Solar Bucket Hat",
   "description": "Hands-free solar-powered cooling hat for outdoor enthusiasts. Features wide brim, adjustable fan, and solar panel for continuous cooling.",
-  "image": "https://solarfanhat.com/images/hero.webp",
+  "image": "https://www.solar-fan-hat.com/images/hero.webp",
   "url": site,
   "brand": {
     "@type": "Brand",
-    "name": "Solar Fan Hat"
+    "name": "Solar Fan Hat Guide"
   },
   "offers": {
     "@type": "Offer",
@@ -64,4 +65,4 @@ const og = ogImage || `${site}/images/og-image.webp`;
       "reviewBody": "Perfect for gardening. The fan is quiet and the hat is comfortable. Battery lasts long enough for my needs."
     }
   ]
-})} />
+})} />}

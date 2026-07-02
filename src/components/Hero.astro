@@ -7,7 +7,7 @@ const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D
     <div class="text-center md:text-left">
       <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand">Stay Cool Outdoors</p>
       <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-        Solar Fan Hat —<br />
+        Best Solar Fan Hat —<br />
         <span class="text-brand">Hands-Free Cooling</span> Anywhere
       </h1>
       <p class="mx-auto mb-8 max-w-2xl text-lg text-text-muted md:text-xl md:mx-0">
@@ -30,11 +30,14 @@ const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D
     <div class="flex justify-center md:justify-end">
       <img
         src="/images/hero.webp"
+        srcset="/images/hero-600.webp 600w, /images/hero.webp 1200w"
+        sizes="(max-width: 768px) 100vw, 600px"
         alt="Solar fan hat worn by outdoorsman with wide brim and solar panel on top"
         width="600"
         height="400"
         class="rounded-2xl shadow-lg"
         loading="eager"
+        fetchpriority="high"
       />
     </div>
   </div>
