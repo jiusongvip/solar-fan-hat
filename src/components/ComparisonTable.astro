@@ -1,0 +1,222 @@
+---
+interface Product {
+  name: string;
+  brand?: string;
+  price: string;
+  rating: string;
+  reviews: string;
+  fans: string;
+  battery: string;
+  upf: string;
+  weight: string;
+  bestFor: string;
+  isEditorChoice?: boolean;
+  isAffiliate?: boolean;
+  url?: string;
+  highlight?: string;
+}
+
+const products: Product[] = [
+  {
+    name: "Outdoor Solar Bucket Hat",
+    brand: "Solar Fan Hat Guide",
+    price: "$29.99",
+    rating: "4.3",
+    reviews: "127+",
+    fans: "Built-in fan, 3 speeds",
+    battery: "4-8 hours + solar",
+    upf: "50+",
+    weight: "180g",
+    bestFor: "Best All-Around",
+    isEditorChoice: true,
+    isAffiliate: true,
+    url: "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/",
+    highlight: "Best balance of features, comfort & price"
+  },
+  {
+    name: "Solar Fan Hat with 4 Removable Fans",
+    brand: "MOWETOO",
+    price: "~$27",
+    rating: "4.7",
+    reviews: "27",
+    fans: "4 removable fans, 3 speeds",
+    battery: "7-9h USB + solar",
+    upf: "50+",
+    weight: "~190g",
+    bestFor: "Maximum Airflow",
+    highlight: "4-fan design for surround cooling"
+  },
+  {
+    name: "Solar Powered Fan Hat 2 Fans",
+    brand: "inkArts",
+    price: "~$28",
+    rating: "4.1",
+    reviews: "312",
+    fans: "2 fans, adjustable speed",
+    battery: "USB + solar",
+    upf: "50+",
+    weight: "~175g",
+    bestFor: "Budget Pick",
+    highlight: "Most popular entry-level option"
+  },
+  {
+    name: "2-in-1 Bucket Hat Fan",
+    brand: "AMACOOL",
+    price: "~$35",
+    rating: "4.5",
+    reviews: "4,109",
+    fans: "Detachable neck fan, 3 speeds",
+    battery: "2600mAh",
+    upf: "50+",
+    weight: "~200g",
+    bestFor: "Detachable Neck Fan",
+    highlight: "Most reviewed, 2-in-1 versatility"
+  },
+  {
+    name: "2-in-1 Hands-Free Hat Fan",
+    brand: "psycat",
+    price: "~$24",
+    rating: "4.1",
+    reviews: "35",
+    fans: "Detachable neck fan, 3 speeds",
+    battery: "2600mAh",
+    upf: "50+",
+    weight: "~195g",
+    bestFor: "Best Value",
+    highlight: "Lowest price point with 2-in-1 design"
+  },
+  {
+    name: "Solar Powered Fan Hat Set",
+    brand: "Syhood",
+    price: "~$27",
+    rating: "4.0",
+    reviews: "9",
+    fans: "2 detachable fans, 3 speeds",
+    battery: "7-9h USB + solar",
+    upf: "50+",
+    weight: "~210g",
+    bestFor: "Full Kit",
+    highlight: "Includes neck gaiter & arm sleeves"
+  },
+];
+const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/";
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Best Solar Fan Hats Compared",
+  "description": "Top solar-powered cooling hats ranked and compared side by side.",
+  "numberOfItems": products.length,
+  "itemListElement": products.map((p, i) => ({
+    "@type": "ListItem",
+    "position": i + 1,
+    "item": {
+      "@type": "Product",
+      "name": p.name,
+      "brand": { "@type": "Brand", "name": p.brand },
+      "offers": {
+        "@type": "Offer",
+        "price": p.price.replace(/[$~,]/g, ""),
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": p.rating,
+        "reviewCount": parseInt(p.reviews.replace(/[+,]/g, "")) || 0
+      }
+    }
+  }))
+};
+---
+
+<section id="comparison" class="px-4 py-20">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+  <div class="mx-auto max-w-6xl">
+    <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Comparison</h2>
+    <h3 class="mb-4 text-center text-3xl font-bold md:text-4xl">Best Solar Fan Hats Compared</h3>
+    <p class="mx-auto mb-12 max-w-2xl text-center text-text-muted">
+      We've compared the top solar fan hats on the market to help you find the right one for your needs and budget.
+    </p>
+
+    <div class="overflow-x-auto rounded-2xl border border-surface-elevated">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b border-surface-elevated bg-surface-elevated">
+            <th class="px-4 py-4 font-semibold md:px-6">Product</th>
+            <th class="px-2 py-4 font-semibold md:px-4">Rating</th>
+            <th class="hidden px-2 py-4 font-semibold md:table-cell md:px-4">Fans</th>
+            <th class="hidden px-2 py-4 font-semibold lg:table-cell md:px-4">Battery</th>
+            <th class="hidden px-2 py-4 font-semibold sm:table-cell md:px-4">UPF</th>
+            <th class="px-2 py-4 font-semibold md:px-4">Price</th>
+            <th class="px-4 py-4 font-semibold md:px-6"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {products.map((p) => (
+            <tr class="border-b border-surface-elevated last:border-0 transition-colors hover:bg-surface-elevated/30">
+              <td class="px-4 py-4 md:px-6">
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold">{p.name}</span>
+                    {p.isEditorChoice && (
+                      <span class="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand">
+                        Editor's Choice
+                      </span>
+                    )}
+                  </div>
+                  <span class="mt-0.5 text-xs text-text-muted">{p.brand}</span>
+                </div>
+              </td>
+              <td class="px-2 py-4 md:px-4">
+                <div class="flex items-center gap-1">
+                  <span class="font-semibold">{p.rating}</span>
+                  <span class="text-yellow-500">★</span>
+                  <span class="text-xs text-text-muted">({p.reviews})</span>
+                </div>
+              </td>
+              <td class="hidden px-2 py-4 text-sm md:table-cell md:px-4">{p.fans}</td>
+              <td class="hidden px-2 py-4 text-sm lg:table-cell md:px-4">{p.battery}</td>
+              <td class="hidden px-2 py-4 text-sm sm:table-cell md:px-4">{p.upf}</td>
+              <td class="px-2 py-4 md:px-4">
+                <span class="font-semibold">{p.price}</span>
+              </td>
+              <td class="px-4 py-4 md:px-6">
+                {p.isAffiliate && p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener sponsored" class="inline-flex items-center gap-1 rounded-full bg-brand px-4 py-1.5 text-sm font-semibold text-white transition-transform hover:scale-105">
+                    Check Price
+                  </a>
+                ) : (
+                  <span class="text-xs text-text-muted">See on Amazon</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 rounded-2xl bg-surface-elevated p-6 md:p-8">
+      <h4 class="mb-4 text-xl font-bold">How to Choose the Right Solar Fan Hat</h4>
+      <div class="grid gap-6 md:grid-cols-3">
+        <div>
+          <h5 class="mb-2 font-semibold text-brand">For All-Day Outdoor Work</h5>
+          <p class="text-sm text-text-muted">Prioritize battery life (7-9h+) and solar charging. A wide brim with UPF 50+ is essential. The MOWETOO 4-fan or our Editor's Choice are top picks for construction and gardening.</p>
+        </div>
+        <div>
+          <h5 class="mb-2 font-semibold text-brand">For Fishing & Beach</h5>
+          <p class="text-sm text-text-muted">Water resistance and wide brim coverage matter most. A detachable fan like the AMACOOL is great — you can remove it when not needed and the brim keeps sun off your neck.</p>
+        </div>
+        <div>
+          <h5 class="mb-2 font-semibold text-brand">For Budget Shoppers</h5>
+          <p class="text-sm text-text-muted">If you want reliable cooling under $30, the inkArts or psycat offer solid performance. The Syhood bundle gives extra value with included neck gaiter and sleeves.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-6 text-center text-xs text-text-muted">
+      Prices and availability are accurate as of July 2026 and may vary. We may earn a commission if you purchase through our affiliate link — at no extra cost to you.
+    </p>
+    <p class="mt-2 text-center text-xs text-text-muted">
+      Product data sourced from Amazon product pages. Ratings and review counts reflect Amazon customer reviews at the time of publication.
+    </p>
+  </div>
+</section>

@@ -7,14 +7,18 @@ import Footer from "../components/Footer.astro";
 export interface Props {
   title: string;
   description: string;
+  canonical?: string;
+  ogImage?: string;
+  productSchema?: boolean;
+  breadcrumbSchema?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, canonical, ogImage, productSchema = true, breadcrumbSchema = true } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <SEO title={title} description={description} />
+    <SEO title={title} description={description} canonical={canonical} ogImage={ogImage} productSchema={productSchema} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href="/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin />
@@ -30,7 +34,9 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <Nav />
-    <slot />
+    <main>
+      <slot />
+    </main>
     <Footer />
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -46,12 +52,12 @@ const { title, description } = Astro.props;
         "url": "https://www.solar-fan-hat.com"
       }
     })} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    {breadcrumbSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.solar-fan-hat.com/" }
       ]
-    })} />
+    })} />}
   </body>
 </html>
