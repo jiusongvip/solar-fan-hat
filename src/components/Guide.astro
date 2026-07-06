@@ -7,9 +7,22 @@ const tips = [
   { title: "Weight & Comfort", detail: "The best solar fan hats weigh under 200g. This hat is 180g with an adjustable strap, moisture-wicking sweatband, and breathable polyester fabric. A lighter hat reduces neck strain during all-day wear." },
   { title: "Durability & Weather Resistance", detail: "Look for water-resistant construction and reinforced stitching. The solar panel and fan unit should be removable for washing. This hat handles light rain but should not be submerged." },
 ];
+const site = "https://www.solar-fan-hat.com";
 ---
 
 <section id="guide" class="bg-surface-elevated px-4 py-20">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Choose a Solar Fan Hat",
+    "description": "A step-by-step guide to selecting the best solar-powered cooling hat for your outdoor needs.",
+    "step": tips.map((t, i) => ({
+      "@type": "HowToStep",
+      "position": i + 1,
+      "name": t.title,
+      "text": t.detail
+    }))
+  })} />
   <div class="mx-auto max-w-4xl">
     <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Buyer's Guide</h2>
     <h3 class="mb-6 text-center text-3xl font-bold md:text-4xl">What to Look for in a Solar Fan Hat</h3>

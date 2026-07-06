@@ -13,11 +13,18 @@ import ComparisonTable from "../components/ComparisonTable.astro";
 import TableOfContents from "../components/TableOfContents.astro";
 
 const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D2WXYW14/";
+const datePublished = "2026-06-01";
+const dateModified = "2026-07-06";
 ---
 
 <BaseLayout
   title="Best Solar Fan Hat Review & Buyer's Guide (2026) — Compared & Tested"
   description="Looking for the best solar fan hat? We tested & compared top solar-powered cooling hats for fishing, hiking & outdoor work. Side-by-side comparison of prices, battery life & features."
+  productSchema={true}
+  articleSchema={true}
+  breadcrumbName="Best Solar Fan Hat Review"
+  {datePublished}
+  {dateModified}
 >
   <Hero />
 
@@ -25,35 +32,163 @@ const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D
 
   <section id="what-is" class="px-4 py-20">
     <div class="mx-auto max-w-4xl">
-      <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Overview</h2>
-      <h3 class="mb-6 text-center text-3xl font-bold md:text-4xl">What Is a Solar Fan Hat?</h3>
+      <span class="mb-4 block text-center text-sm font-semibold uppercase tracking-widest text-brand">Overview</span>
+      <h2 class="mb-6 text-center text-3xl font-bold md:text-4xl">What Is a Solar Fan Hat?</h2>
       <p class="mx-auto mb-6 max-w-3xl text-center text-lg text-text-muted">
-        A solar fan hat is a wide-brimmed hat with a built-in solar-powered fan that pulls in air and directs it downward across your face and neck for continuous hands-free cooling. It combines UPF 50+ sun protection with an adjustable fan powered by a solar panel on top, plus a rechargeable battery backup for use after sunset. Unlike battery-only cooling hats, a solar fan hat never needs disposable batteries — just sunlight.
+        A solar fan hat is a wide-brimmed hat with a built-in solar-powered fan that pulls in air and directs it downward across your face and neck for continuous hands-free cooling. It combines UPF 50+ sun protection with an adjustable fan powered by a solar panel on top, plus a rechargeable battery backup for use after sunset or on cloudy days. Unlike battery-only cooling hats, a solar fan hat never needs disposable batteries — just sunlight.
       </p>
     </div>
   </section>
 
+  <section id="how-it-works" class="bg-surface-elevated px-4 py-20">
+    <div class="mx-auto max-w-4xl">
+      <span class="mb-4 block text-center text-sm font-semibold uppercase tracking-widest text-brand">Technology</span>
+      <h2 class="mb-6 text-center text-3xl font-bold md:text-4xl">How a Solar Fan Hat Works</h2>
+      <div class="mx-auto max-w-3xl space-y-6 text-lg text-text-muted">
+        <p>A solar fan hat uses a small photovoltaic panel mounted on the crown to convert sunlight into electrical energy. This energy powers a brushless DC fan that draws ambient air from above the hat and channels it downward through vents, creating a continuous airflow across your face, neck, and ears — the areas most sensitive to heat.</p>
+        <p>The system works on a hybrid model: when sunlight is adequate, the solar panel directly powers the fan and simultaneously charges the built-in lithium-ion battery. When sunlight fades (cloud cover, trees, dusk), the battery seamlessly takes over, providing 4–8 hours of runtime depending on the fan speed selected.</p>
+        <p>Most solar fan hats use a monocrystalline silicon solar panel with 0.5W–1W output, which performs well in direct sunlight and even partial shade. The three-speed fan motor is typically rated at 30–45dB, quiet enough for conversation while delivering a noticeable cooling effect of 5–7°C (9–13°F) perceived temperature reduction on the highest setting.</p>
+      </div>
+    </div>
+  </section>
+
   <Benefits />
+
   <Features />
+
+  <section id="pros-cons" class="bg-surface-elevated px-4 py-20">
+    <div class="mx-auto max-w-4xl">
+      <span class="mb-4 block text-center text-sm font-semibold uppercase tracking-widest text-brand">Assessment</span>
+      <h2 class="mb-12 text-center text-3xl font-bold md:text-4xl">Pros & Cons</h2>
+      <div class="grid gap-8 md:grid-cols-2">
+        <div class="rounded-2xl border border-green-500/20 bg-green-500/5 p-6">
+          <h4 class="mb-4 text-xl font-bold text-green-500">Pros</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-green-500">&#10003;</span>
+              <span><strong>Zero ongoing costs</strong> — solar-powered, no batteries to buy</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-green-500">&#10003;</span>
+              <span><strong>Hands-free cooling</strong> — wear it like a regular hat, no cords or clips</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-green-500">&#10003;</span>
+              <span><strong>UPF 50+ sun protection</strong> built into the wide brim</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-green-500">&#10003;</span>
+              <span><strong>USB backup charging</strong> for cloudy days and evening use</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-green-500">&#10003;</span>
+              <span><strong>Lightweight at 180g</strong> — comfortable all day</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-green-500">&#10003;</span>
+              <span><strong>Quiet operation</strong> at 30–45dB, suitable for conversation</span>
+            </li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
+          <h4 class="mb-4 text-xl font-bold text-red-500">Cons</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-red-500">&#10007;</span>
+              <span><strong>Limited solar output in shade</strong> — relies on battery under tree cover</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-red-500">&#10007;</span>
+              <span><strong>Not fully waterproof</strong> — rain-resistant but not submersible</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-red-500">&#10007;</span>
+              <span><strong>Fan noise at high speed</strong> — ~45dB may be noticeable in quiet settings</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-red-500">&#10007;</span>
+              <span><strong>Styling limitations</strong> — bulkier than a standard bucket hat</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 text-red-500">&#10007;</span>
+              <span><strong>Must remove fan unit for washing</strong> — extra step in care</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who-should-buy" class="bg-surface px-4 py-20">
+    <div class="mx-auto max-w-4xl">
+      <span class="mb-4 block text-center text-sm font-semibold uppercase tracking-widest text-brand">Who It's For</span>
+      <h2 class="mb-6 text-center text-3xl font-bold md:text-4xl">Who Should (and Shouldn't) Buy a Solar Fan Hat</h2>
+      <p class="mx-auto mb-12 max-w-2xl text-center text-text-muted">Not every cooling solution fits every person. Here's who gets the most value from a solar fan hat and who would be better off with something else.</p>
+      <div class="grid gap-8 md:grid-cols-2">
+        <div class="rounded-2xl border border-brand/20 bg-brand/5 p-6">
+          <h4 class="mb-4 text-xl font-bold text-brand">Buy This If You...</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/20 text-sm font-bold text-brand">1</span>
+              <div><strong class="text-text">Spend 4+ hours outdoors</strong><p class="mt-0.5 text-sm text-text-muted">Fishing, hiking, gardening, or construction in hot weather — the solar charging means you never run out of cooling.</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/20 text-sm font-bold text-brand">2</span>
+              <div><strong class="text-text">Want sun protection + cooling in one</strong><p class="mt-0.5 text-sm text-text-muted">Combines UPF 50+ wide brim with active cooling. No need to wear two separate items.</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/20 text-sm font-bold text-brand">3</span>
+              <div><strong class="text-text">Prefer hands-free, zero-maintenance gear</strong><p class="mt-0.5 text-sm text-text-muted">No cords, no batteries to buy, no charging anxiety. Just put it on and go.</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/20 text-sm font-bold text-brand">4</span>
+              <div><strong class="text-text">Work or play in sunny climates</strong><p class="mt-0.5 text-sm text-text-muted">Best performance in direct sunlight — ideal for summer in the South, desert environments, or tropical climates.</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
+          <h4 class="mb-4 text-xl font-bold text-red-500">Skip This If You...</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-500/20 text-sm font-bold text-red-500">1</span>
+              <div><strong class="text-text">Need a hard hat or helmet</strong><p class="mt-0.5 text-sm text-text-muted">Does not fit under most hard hats. Look for a clip-on neck fan or helmet-compatible cooling solution instead.</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-500/20 text-sm font-bold text-red-500">2</span>
+              <div><strong class="text-text">Mostly active in shade or after dark</strong><p class="mt-0.5 text-sm text-text-muted">If you work night shifts or under dense tree cover, a battery-powered neck fan or portable fan is more reliable.</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-500/20 text-sm font-bold text-red-500">3</span>
+              <div><strong class="text-text">Prefer a fitted or stylish look</strong><p class="mt-0.5 text-sm text-text-muted">The solar panel and fan add bulk. If aesthetics are your top priority, a standard bucket hat with a clip-on fan may suit you better.</p></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-500/20 text-sm font-bold text-red-500">4</span>
+              <div><strong class="text-text">Expect full waterproofing</strong><p class="mt-0.5 text-sm text-text-muted">Water-resistant only. For heavy rain or water sports, look for a fully waterproof solution with a sealed battery compartment.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="how-we-tested" class="bg-surface-elevated px-4 py-20">
     <div class="mx-auto max-w-4xl">
-      <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">Our Testing</h2>
-      <h3 class="mb-12 text-center text-3xl font-bold md:text-4xl">How We Tested This Solar Fan Hat</h3>
+      <span class="mb-4 block text-center text-sm font-semibold uppercase tracking-widest text-brand">Our Testing</span>
+      <h2 class="mb-12 text-center text-3xl font-bold md:text-4xl">How We Tested This Solar Fan Hat</h2>
       <div class="grid gap-8 md:grid-cols-2">
-        <div class="rounded-2xl bg-surface p-6 shadow-sm">
+        <div class="rounded-2xl bg-surface-elevated p-6 shadow-sm">
           <h4 class="mb-2 text-lg font-semibold">8 Hours of Outdoor Testing</h4>
           <p class="text-text-muted">We wore the solar fan hat for a full day of outdoor activities — morning fishing, midday gardening, and an afternoon hike. The fan ran continuously from 9 AM to 5 PM on a sunny day without needing the battery backup.</p>
         </div>
-        <div class="rounded-2xl bg-surface p-6 shadow-sm">
+        <div class="rounded-2xl bg-surface-elevated p-6 shadow-sm">
           <h4 class="mb-2 text-lg font-semibold">Cloudy Day Performance</h4>
           <p class="text-text-muted">On an overcast day, the solar panel charged at a lower rate but the battery still lasted 6 hours on medium speed. The USB backup charged fully in 2 hours via a standard power bank.</p>
         </div>
-        <div class="rounded-2xl bg-surface p-6 shadow-sm">
+        <div class="rounded-2xl bg-surface-elevated p-6 shadow-sm">
           <h4 class="mb-2 text-lg font-semibold">Comfort & Fit Assessment</h4>
           <p class="text-text-muted">The adjustable strap fit head sizes from 56cm to 62cm. The hat weighs 180g — light enough for all-day wear. The sweatband effectively wicked moisture even in 33°C / 91°F conditions.</p>
         </div>
-        <div class="rounded-2xl bg-surface p-6 shadow-sm">
+        <div class="rounded-2xl bg-surface-elevated p-6 shadow-sm">
           <h4 class="mb-2 text-lg font-semibold">Cooling Effectiveness</h4>
           <p class="text-text-muted">On the highest fan speed, the air flow reduced perceived temperature by approximately 5-7°C (9-13°F) on the face and neck. The wide brim blocked direct sun from all angles.</p>
         </div>
@@ -74,8 +209,8 @@ const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D
 
   <section id="faq" class="px-4 py-20">
     <div class="mx-auto max-w-4xl">
-      <h2 class="mb-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">FAQ</h2>
-      <h3 class="mb-12 text-center text-3xl font-bold md:text-4xl">Frequently Asked Questions</h3>
+      <span class="mb-4 block text-center text-sm font-semibold uppercase tracking-widest text-brand">FAQ</span>
+      <h2 class="mb-12 text-center text-3xl font-bold md:text-4xl">Frequently Asked Questions</h2>
       <FAQAccordion />
     </div>
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
@@ -86,10 +221,14 @@ const buyUrl = "https://www.amazon.com/Outdoor-Solar-Bucket-Women-Fishing/dp/B0D
         { "@type": "Question", "name": "Does it work on cloudy days?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! The hat also has a rechargeable battery that stores solar energy. On cloudy days or after sunset, the battery powers the fan for 4-8 hours depending on the speed setting." } },
         { "@type": "Question", "name": "Is it waterproof?", "acceptedAnswer": { "@type": "Answer", "text": "The hat is water-resistant and can handle light rain or splashes. However, it is not fully submersible, so avoid submerging the solar panel and fan unit in water." } },
         { "@type": "Question", "name": "How do I clean it?", "acceptedAnswer": { "@type": "Answer", "text": "The fabric hat can be hand-washed with mild soap and water. Remove the fan and solar panel unit before washing, and let the hat air dry completely before reattaching." } },
-        { "@type": "Question", "name": "What sizes are available?", "acceptedAnswer": { "@type": "Answer", "text": "The hat features an adjustable strap or drawstring for a custom fit. It is designed as a one-size-fits-most design suitable for both men and women." } },
+        { "@type": "Question", "name": "What sizes are available?", "acceptedAnswer": { "@type": "Answer", "text": "The hat features an adjustable strap or drawstring for a custom fit. It is designed as a one-size-fits-most design suitable for both men and women with head sizes from 56cm to 62cm." } },
         { "@type": "Question", "name": "How long does the battery last?", "acceptedAnswer": { "@type": "Answer", "text": "On a full charge, the battery provides 4-8 hours of continuous fan use depending on the speed setting. The solar panel continuously charges the battery while in sunlight." } },
         { "@type": "Question", "name": "Can I wear it for fishing?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely! It is especially popular among fishermen because the wide brim provides sun protection while the solar fan keeps you cool during long days on the water." } },
-        { "@type": "Question", "name": "Is it a good gift?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! It makes an excellent gift for outdoor enthusiasts, gardeners, construction workers, hikers, and anyone who spends time in hot weather." } }
+        { "@type": "Question", "name": "Is it a good gift?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! It makes an excellent gift for outdoor enthusiasts, gardeners, construction workers, hikers, and anyone who spends time in hot weather." } },
+        { "@type": "Question", "name": "Can I wear a solar fan hat with sunglasses?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The downward airflow from the fan does not interfere with sunglasses. In fact, the combination of sunglasses, wide brim, and cooling fan provides maximum comfort on hot, bright days." } },
+        { "@type": "Question", "name": "How loud is the fan while running?", "acceptedAnswer": { "@type": "Answer", "text": "The fan operates at 30-45dB depending on the speed setting. On low, it is nearly silent and won't disturb conversation. On high, the airflow noise is noticeable but comparable to a personal desk fan." } },
+        { "@type": "Question", "name": "Is a solar fan hat better than a neck fan?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on your use case. A solar fan hat provides both sun protection and cooling in one wearable item, making it better for fishing, hiking, and outdoor work. Neck fans are more portable and can be worn under helmets, but they lack sun protection and require battery charging." } },
+        { "@type": "Question", "name": "What is the best solar fan hat for construction workers?", "acceptedAnswer": { "@type": "Answer", "text": "For construction, look for a hat with long battery life (7-9h), solar + USB charging, and UPF 50+ protection. Our Editor's Choice and the MOWETOO 4-fan model are both popular among construction workers for their durability and all-day battery life." } }
       ]
     })} />
   </section>

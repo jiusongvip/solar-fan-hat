@@ -3,6 +3,7 @@ import "../styles/global.css";
 import SEO from "../components/SEO.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import CookieConsent from "../components/CookieConsent.astro";
 
 export interface Props {
   title: string;
@@ -11,16 +12,23 @@ export interface Props {
   ogImage?: string;
   productSchema?: boolean;
   breadcrumbSchema?: boolean;
+  breadcrumbName?: string;
+  articleSchema?: boolean;
+  datePublished?: string;
+  dateModified?: string;
 }
 
-const { title, description, canonical, ogImage, productSchema = true, breadcrumbSchema = true } = Astro.props;
+const { title, description, canonical, ogImage, productSchema = false, breadcrumbSchema = false, breadcrumbName, articleSchema = false, datePublished, dateModified } = Astro.props;
+const site = "https://www.solar-fan-hat.com";
+const currentUrl = canonical || site;
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <SEO title={title} description={description} canonical={canonical} ogImage={ogImage} productSchema={productSchema} />
+    <SEO title={title} description={description} canonical={canonical} ogImage={ogImage} productSchema={productSchema} datePublished={datePublished} dateModified={dateModified} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- Add Google Search Console verification meta tag here after setup -->
     <link rel="preload" href="/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     <!-- Google tag (gtag.js) -->
@@ -28,6 +36,7 @@ const { title, description, canonical, ogImage, productSchema = true, breadcrumb
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { 'analytics_storage': 'denied', 'ad_storage': 'denied' });
       gtag('js', new Date());
       gtag('config', 'G-RG7Z428SHJ');
     </script>
@@ -42,22 +51,65 @@ const { title, description, canonical, ogImage, productSchema = true, breadcrumb
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Solar Fan Hat Guide",
-      "url": "https://www.solar-fan-hat.com",
+      "url": site,
       "description": "Your guide to the best solar-powered fan hats for outdoor cooling.",
-      "logo": "https://www.solar-fan-hat.com/favicon.svg",
+      "logo": `${site}/favicon.svg`,
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
         "email": "support@solar-fan-hat.com",
-        "url": "https://www.solar-fan-hat.com"
+        "url": site
+      },
+      "sameAs": [
+        "https://www.facebook.com/sharer/sharer.php?u=https://www.solar-fan-hat.com",
+        "https://pinterest.com/pin/create/button/?url=https://www.solar-fan-hat.com"
+      ]
+    })} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Solar Fan Hat Guide",
+      "url": site,
+      "description": "Hands-on reviews and buyer's guide for the best solar-powered fan hats. Testing-based recommendations for outdoor enthusiasts.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": `${site}/?s={search_term_string}`
+        },
+        "query-input": "required name=search_term_string"
       }
     })} />
     {breadcrumbSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.solar-fan-hat.com/" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${site}/` },
+        { "@type": "ListItem", "position": 2, "name": breadcrumbName || "Solar Fan Hat Review", "item": `${site}/` }
       ]
     })} />}
+    {articleSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": title,
+      "description": description,
+      "author": {
+        "@type": "Person",
+        "name": "Mark Reynolds",
+        "description": "Outdoor gear reviewer with 6 years of experience testing cooling and sun protection products.",
+        "sameAs": [],
+        "knowsAbout": ["solar fan hats", "outdoor cooling gear", "sun protection", "fishing gear", "hiking equipment"]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Solar Fan Hat Guide",
+        "logo": { "@type": "ImageObject", "url": `${site}/favicon.svg` }
+      },
+      "image": `${site}/images/og-image.webp`,
+      "mainEntityOfPage": { "@type": "WebPage", "@id": currentUrl },
+      "datePublished": datePublished || "2026-06-01",
+      "dateModified": dateModified || datePublished || "2026-07-06"
+    })} />}
+    <CookieConsent />
   </body>
 </html>

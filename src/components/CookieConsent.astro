@@ -1,0 +1,30 @@
+<div id="cookie-consent" class="fixed bottom-0 left-0 right-0 z-50 hidden border-t border-surface-elevated bg-surface p-4 shadow-lg">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+    <p class="text-sm text-text-muted">
+      This site uses cookies from Google Analytics and affiliate programs to improve your experience. By continuing, you accept our use of cookies. See our <a href="/privacy/" class="text-brand underline">Privacy Policy</a>.
+    </p>
+    <div class="flex shrink-0 gap-3">
+      <button id="cookie-accept" class="rounded-full bg-brand px-6 py-2 text-sm font-semibold text-white transition-transform hover:scale-105">Accept</button>
+      <button id="cookie-decline" class="rounded-full border border-text-muted px-6 py-2 text-sm font-semibold transition-colors hover:bg-surface-elevated">Decline</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function() {
+    const banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+    if (localStorage.getItem('cookieConsent')) return;
+    banner.style.display = 'block';
+    document.getElementById('cookie-accept')?.addEventListener('click', function() {
+      localStorage.setItem('cookieConsent', 'accepted');
+      banner.style.display = 'none';
+      window.gtag?.('consent', 'update', { 'analytics_storage': 'granted' });
+    });
+    document.getElementById('cookie-decline')?.addEventListener('click', function() {
+      localStorage.setItem('cookieConsent', 'declined');
+      banner.style.display = 'none';
+      window.gtag?.('consent', 'update', { 'analytics_storage': 'denied' });
+    });
+  })();
+</script>
